@@ -38,9 +38,27 @@ mint-ui-starter项目中，已经有一些的依赖，在需用axios时，需要
 - 在App.vue script部分注册components
 - 在App.vue template部分引用
 
-### 4. 自己编写的模块，在使用@click事件时，需要加上native
+### 4. 使用启动时就加载某功能时，使用vue的mounted方法，和method有些不同，是一个函数而不是一个对象
+```
+  mounted() {
+    // this.getData();
+    console.log("welecome to vue");
+  }
+```
 
-### 5. 建议按需导入组件，在学习时可以全部导入
+### 5. 使用axios请求数据时的目标
+> README.md是项目根目录的数据，可以直接读取
+```
+     axios.get("README.md")
+      .then(function(res){
+        alert(res.data);
+        console.log(res);
+      }.bind(this)).catch(function(err){
+        console.log(err);
+      });
+```
+
+
 
 
 ## FAQ：
@@ -55,3 +73,7 @@ mint-ui-starter项目中，已经有一些的依赖，在需用axios时，需要
 ```
 
 2. 做配置时候，引入css、字体、js等，都需要有对应的loader，然后webpack配置中，需要注意其对应的位置
+
+3. 建议按需导入组件，在学习时可以全部导入
+
+4. 自己编写的模块，在使用@click事件时，需要加上native
